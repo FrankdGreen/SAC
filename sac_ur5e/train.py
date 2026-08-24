@@ -1,10 +1,15 @@
 import argparse
+import os
+import sys
 from pathlib import Path
+
+from .env import UR5eSingleArmEnv
+
+if "--allow-duplicate-openmp" in sys.argv:
+    os.environ["KMP_DUPLICATE_LIB_OK"] = "TRUE"
 
 from stable_baselines3 import SAC
 from stable_baselines3.common.callbacks import BaseCallback
-
-from .env import UR5eSingleArmEnv
 
 
 def parse_args():
@@ -25,6 +30,11 @@ def parse_args():
         help="UR5e MuJoCo XML path.",
     )
     parser.add_argument("--seed", type=int, default=0, help="Random seed.")
+    parser.add_argument(
+        "--allow-duplicate-openmp",
+        action="store_true",
+        help="Allow duplicate OpenMP runtimes on Windows.",
+    )
     return parser.parse_args()
 
 
